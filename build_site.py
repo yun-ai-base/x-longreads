@@ -588,7 +588,7 @@ def render_home(site, articles, metrics):
     open(os.path.join(BASE, 'index.html'), 'w', encoding='utf-8').write(html_doc)
 
 # ---------------------------------------------------------------- sitemap + readme
-SITE_BASE = 'https://yun-ai-base.github.io/ai-10x-2027/'
+SITE_BASE = 'https://yun-ai-base.github.io/x-longreads/'
 
 def write_sitemap(articles):
     urls = ['  <url><loc>%s</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>' % SITE_BASE]
