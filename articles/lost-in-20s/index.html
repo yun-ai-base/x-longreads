@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我 30 岁了：如果 20 多岁感到迷茫，请读这篇 · X 长读</title>
+<meta name="description" content="Dan Koe 写给 20 多岁、以及 AI 时代所有感到不确定的人：稳定职业与「学一次吃一辈子」的技能早就是幻觉。别先找最保值的方向，先造一个东西，在做的过程里逼出方向与心流。文末附 30 分钟定位练习与 AI 提示词。">
+<meta name="author" content="Dan Koe（原著）· NathanWu AI 工作流（中译）">
+<meta name="theme-color" content="#f2e9d8">
+<meta property="og:type" content="article">
+<meta property="og:title" content="我 30 岁了：如果 20 多岁感到迷茫，请读这篇">
+<meta property="og:description" content="Dan Koe 写给 20 多岁、以及 AI 时代所有感到不确定的人：稳定职业与「学一次吃一辈子」的技能早就是幻觉。别先找最保值的方向，先造一个东西，在做的过程里逼出方向与心流。文末附 30 分钟定位练习与 AI 提示词。">
+<meta property="og:image" content="../../assets/img/lost-in-20s-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c1915'/%3E%3Ctext x='30' y='45' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='38' text-anchor='middle' fill='%23e0704f'%3EX%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="page-article">
+<div class="progress" id="bar"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="../../" aria-label="X 长读 首页">
+    <span class="brand-badge">X</span>
+    <span class="brand-sep"></span>
+    <span class="brand-name">长读</span>
+    <span class="brand-sep"></span>
+    <span class="brand-sub">X LONGREADS · 收录</span>
+  </a>
+  <div class="topbar-right">
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题" title="切换主题">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+    </button>
+    <button class="toc-btn" id="tocBtn" type="button" aria-label="打开目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>目录</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 700 440" fill="none" stroke="var(--accent)" stroke-width="1.1" preserveAspectRatio="xMaxYMax slice"><path d="M -20 420 C 260 420, 430 408, 520 372 S 640 250, 700 40" /><path d="M -20 382 C 260 382, 430 374, 520 342 S 640 226, 700 14" /><path d="M -20 344 C 260 344, 430 340, 520 312 S 640 202, 700 -12" /><path d="M -20 306 C 260 306, 430 306, 520 282 S 640 178, 700 -38" /><path d="M -20 268 C 260 268, 430 272, 520 252 S 640 154, 700 -64" /><path d="M -20 230 C 260 230, 430 238, 520 222 S 640 130, 700 -90" /><path d="M -20 192 C 260 192, 430 204, 520 192 S 640 106, 700 -116" /></svg>
+    </div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <a class="back-link" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>收录目录</a>
+        <p class="eyebrow">X Long Read · 中文编译版</p>
+        <h1 class="h1-plain"><span class="h1-main">我 30 岁了：如果 20 多岁感到迷茫，请读这篇</span></h1>
+        <p class="hero-en">I'm 30. If you feel lost in your 20s, read this</p>
+        <ul class="byline">
+          <li><span class="k">作者</span><a href="https://x.com/thedankoe" target="_blank" rel="noopener">Dan Koe</a></li>
+          <li><span class="k">译者</span><a href="https://x.com/ecmoment" target="_blank" rel="noopener">NathanWu AI 工作流</a></li>
+          <li><span class="k">出处</span><span>X · 2026 年 12 月 13 日</span></li>
+          <li class="opt"><span class="k">整理</span><span>可视化长读</span></li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#intro">开始阅读
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://x.com/ecmoment/status/2132166474206986492" target="_blank" rel="noopener">查看原帖
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </div>
+      <figure class="hero-cover">
+        <img src="../../assets/img/lost-in-20s-cover.jpg" alt="《我 30 岁了：如果 20 多岁感到迷茫，请读这篇》封面" width="1600" height="640">
+        <figcaption><span>ORIGINAL COVER</span><span>2026.12.13</span></figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><span class="stat-num">30 <span class="unit">岁</span></span><span class="stat-label">作者写下这封长信的年纪</span></div>
+        <div class="stat"><span class="stat-num">3 <span class="unit">种</span></span><span class="stat-label">卡住 20 多岁的身份状态</span></div>
+        <div class="stat"><span class="stat-num">3 <span class="unit">问</span></span><span class="stat-label">品牌、内容、产品：一门生意的三块</span></div>
+        <div class="stat"><span class="stat-num">30 <span class="unit">分钟</span></span><span class="stat-label">今晚就能做完的定位练习</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brief wrap" id="brief">
+    <div class="brief-head">
+      <div>
+        <p class="eyebrow">Editor’s Brief · 编者速览</p>
+        <h2>一分钟看懂这篇长文</h2>
+      </div>
+      <p class="brief-note">以下要点由编者据原文提炼，便于快速建立地图；完整论述、批注与全部 5 张图解见正文。</p>
+    </div>
+    <div class="cards">
+<article class="card reveal">
+  <div class="card-top"><span class="card-no">01</span><span class="card-tag">全篇导航</span></div>
+  <h3>一张图走完全文</h3>
+  <p>从「别再问学什么技能」到「品牌 + 内容 + 产品」三问，再到今晚就能做的 30 分钟练习——全篇五个段落，配 5 张核心图解。</p>
+  <span class="card-more">阅读该节 <span aria-hidden="true">→</span></span>
+  <a class="card-link" href="#s01" aria-label="跳转到 一张图走完全文"></a>
+</article>
+<article class="card reveal">
+  <div class="card-top"><span class="card-no">02</span><span class="card-tag">第 02 节</span></div>
+  <h3>先动手做一个东西</h3>
+  <p>别先找「热爱」，也别等学完教程再开工。先挑一件要造出来的东西，缺什么学什么；给自己定一个 48 小时内必须发出来的微小成品。</p>
+  <span class="card-more">阅读该节 <span aria-hidden="true">→</span></span>
+  <a class="card-link" href="#s02" aria-label="跳转到 先动手做一个东西"></a>
+</article>
+<article class="card reveal">
+  <div class="card-top"><span class="card-no">03</span><span class="card-tag">第 03 节</span></div>
+  <h3>不亲手做自己的事，生活就会滑向空虚</h3>
+  <p>混乱是大脑的默认状态，解药是心流：清晰目标 + 即时反馈 + 刚好匹配难度的挑战。把工作当创业的第一层，每晚挤出 60 分钟做微项目。</p>
+  <span class="card-more">阅读该节 <span aria-hidden="true">→</span></span>
+  <a class="card-link" href="#s03" aria-label="跳转到 不亲手做自己的事，生活就会滑向空虚"></a>
+</article>
+<article class="card reveal">
+  <div class="card-top"><span class="card-no">04</span><span class="card-tag">第 04 节</span></div>
+  <h3>一件生意的三块拼图</h3>
+  <p>这门生意 = 谁认识你（内容）+ 你为他们做什么（产品）+ 他们为什么选你不选别人（品牌）。</p>
+  <span class="card-more">阅读该节 <span aria-hidden="true">→</span></span>
+  <a class="card-link" href="#s04" aria-label="跳转到 一件生意的三块拼图"></a>
+</article>
+<article class="card reveal">
+  <div class="card-top"><span class="card-no">05</span><span class="card-tag">第 04 节</span></div>
+  <h3>迷茫感不会彻底消失</h3>
+  <p>人生是无限游戏，迷茫是它的常态。把对不确定性的恐惧，换成主动拥抱更多不确定性的能力。</p>
+  <span class="card-more">阅读该节 <span aria-hidden="true">→</span></span>
+  <a class="card-link" href="#s04" aria-label="跳转到 迷茫感不会彻底消失"></a>
+</article>
+<article class="card reveal">
+  <div class="card-top"><span class="card-no">06</span><span class="card-tag">第 05 节</span></div>
+  <h3>今晚 30 分钟的定位练习</h3>
+  <p>定一个 30 分钟倒计时，回答品牌、内容、产品三组问题，锁定一个本周能交付的最小成品；也可以把附带的提示词交给 AI，一问一答带你完成。</p>
+  <span class="card-more">阅读该节 <span aria-hidden="true">→</span></span>
+  <a class="card-link" href="#s05" aria-label="跳转到 今晚 30 分钟的定位练习"></a>
+</article>
+    </div>
+    <blockquote class="pull reveal">
+      <p>最好的学习方式，是先挑一件要造出来的东西，再为了把它做出来，缺什么学什么。</p>
+      <footer>—— Dan Koe，第一节</footer>
+    </blockquote>
+  </section>
+
+  <div class="wrap layout">
+    <aside class="toc" aria-label="文章目录">
+      <p class="toc-title">Contents · 目录</p>
+      <nav class="toc-list">
+          <a href="#brief" data-target="brief"><span class="n">✦</span><span>编者速览</span></a>
+          <a href="#intro" data-target="intro"><span class="n">00</span><span>引言</span></a>
+          <a href="#s01" data-target="s01"><span class="n">01</span><span>全篇导航</span></a>
+          <a href="#s02" data-target="s02"><span class="n">02</span><span>一、感到迷茫时，先动手做一个东西（哪怕它算不上你的「热爱」）</span></a>
+          <a href="#s03" data-target="s03"><span class="n">03</span><span>二、如果不亲手做自己的事，生活默认就会滑向空虚</span></a>
+          <a href="#s04" data-target="s04"><span class="n">04</span><span>三、如何想清楚这辈子该做什么（而且这种迷茫感其实永远不会彻底消失）</span></a>
+          <a href="#s05" data-target="s05"><span class="n">05</span><span>照着做：今晚 30 分钟跑完定位练习（附 AI 拆解提示词）</span></a>
+      </nav>
+    </aside>
+
+    <article class="paper" id="article">
+      <div class="src">
+        <div class="src-grid">
+          <div class="src-row"><span class="k">原文</span><span class="v"><a href="https://x.com/thedankoe/status/2132159151375876178" target="_blank" rel="noopener">I'm 30. If you feel lost in your 20s, read this</a></span></div>
+          <div class="src-row"><span class="k">作者</span><span class="v"><a href="https://x.com/thedankoe" target="_blank" rel="noopener">Dan Koe</a></span></div>
+          <div class="src-row"><span class="k">出处</span><span class="v"><a href="https://x.com/ecmoment/status/2132166474206986492" target="_blank" rel="noopener">X · 2026 年 12 月 13 日</a></span></div>
+          <div class="src-row"><span class="k">译者</span><span class="v"><a href="https://x.com/ecmoment" target="_blank" rel="noopener">NathanWu AI 工作流</a></span></div>
+        </div>
+        <p class="disclaimer">仅供学习交流，版权归原作者所有。　原文版权归原作者 Dan Koe 所有，中文翻译由 NathanWu AI 工作流 完成；本页为静态阅读整理，无任何商业用途。</p>
+      </div>
+
+      <div id="intro">
+        <p class="intro-label">PROLOGUE · 引言</p>
+<p class="p lead">Dan Koe 刚发了一篇写给 20 多岁（以及在 AI 浪潮里同样感到不确定的所有人）的长信。读完最触动我的一点很直白：别再问「现在学哪个技能最保值」。按 Dan 的说法，五年前能卖高价的技能，今天 AI 可能免费就干完了。</p>
+<p class="p">比起刷完 10 套教程再开工，先挑一件小事动手做出来、边做边补缺口，反而更容易从迷茫里走出来。全文配有 5 张核心图解（均已汉化），文末附原作者的 30 分钟 9 问定位练习和可直接复制的 AI 拆解提示词。</p>
+<p class="p">正文里的「我」都指原作者 Dan Koe。</p>
+<blockquote class="bq"><p>以下为原文完整编译</p></blockquote>
+      </div>
+
+<section class="sec reveal" id="s01">
+  <div class="sec-head"><span class="sec-no">01</span><h2>全篇导航</h2></div>
+<ul class="lst ul"><li>第一部分：感到迷茫时，先动手做一个东西（哪怕它算不上你的「热爱」），用马西亚的 4 种身份状态看清卡点</li><li>第二部分：不亲手做自己的事，生活默认滑向空虚：米哈里心流模型与「焦虑 vs 无聊」的真实解法</li><li>第三部分：如何想清楚这辈子该做什么：分化与整合 4 象限、一人商业三要素，以及 30 分钟 9 问实操练习</li></ul>
+<p class="p">在不远的将来……</p>
+<p class="p">不会再有所谓「稳定的职业」。</p>
+<p class="p">不会再有「铁饭碗」一样有保障的工作。</p>
+<p class="p">不会再有哪一项「学完就吃香」的单一技能。</p>
+<p class="p">也不会再有哪套一劳永逸的商业模式、产品或服务。</p>
+<p class="p">其实我收回刚才那句话。现在就已经是这样了，而且一直都是如此。</p>
+<p class="p">我们从小被灌输了一个谎言：人生本来就该是确定的。只要乖乖上学、找份工作，后面一切都会顺理成章。我们居然全都信了。</p>
+<p class="p">人生最大的陷阱，是以为自己总有一天能抵达某个「功成名就」的终点，从此收手、靠惯性滑行过完下半生。只要你懂一点「熵增」定律（万物只要不再持续注入能量，就必然走向瓦解），你就会明白「停滞即死亡」绝不是一句鸡汤。</p>
+<p class="p">它是赤裸裸的现实：一旦你停止行动、停止学习、停止在试错里摸爬滚打，你的内心和生活就会开始滑向混乱。</p>
+<p class="p">这原本算不上新鲜事，只是 AI 正在把这一切彻底放大，逼着所有人换一种活法。</p>
+<p class="p">在 20 多岁（其实放在任何年纪都一样，因为这个世界正让每个人都像 20 多岁那样感到无所适从），你脑子里反复打转的核心问题，无非是余生究竟该干点什么。</p>
+<p class="p">该学什么技能？</p>
+<p class="p">靠什么工作谋生？</p>
+<p class="p">离开父母的托底、失去学校作为进入真实社会前的缓冲期之后，你的时间究竟该怎么花？</p>
+<p class="p">我相信，这是我写过的最重要的一封信之一。</p>
+<p class="p">不过你们很多人一开始可能不会这么觉得，因为做到文末那套实操练习时，你的大脑会本能地和你对抗。</p>
+<p class="p">我唯一的请求，是你留出一段不被打扰的时间，把这里写的话真正消化进去。</p>
+<p class="p">等我们一起试着理清你未来的方向时，哪怕直面那种深不见底的不确定感，也请撑过去。</p>
+<p class="p">（原作者活动附注：如果你在做个人品牌或一直想起步，却卡在不知道聊什么能涨粉、总觉得和别人说得一样、缺少选题，Dan Koe 将在原文发布 2 天后，与靠分享自己感兴趣的话题从 0 做到 26,000 关注并刚辞职的 Paul Musso 办一场工作坊，讲他的涨粉方法，感兴趣可<a href="https://eden.so/workshop" target="_blank" rel="noopener">点此报名</a>。文中 Eden 相关链接均为原作者自家产品，按需取用。）</p>
+</section>
+
+<section class="sec reveal" id="s02">
+  <div class="sec-head"><span class="sec-no">02</span><h2>一、感到迷茫时，先动手做一个东西（哪怕它算不上你的「热爱」）</h2></div>
+<figure class="fig reveal" id="fig-01"><a class="fig-frame" href="../../assets/img/2132165639402065922.jpg" aria-label="放大查看图 01"><img src="../../assets/img/2132165639402065922.jpg" alt="" width="1400" height="1400" loading="lazy" decoding="async"></a><figcaption><span class="fig-no">图 01</span><span></span></figcaption></figure>
+<p class="p">图注：如果你感到迷茫，就去造点东西：一门生意、一副好身体、一套技能，任何能让你有理由去学、去专注的东西。对的方向靠反复试错才找得到。</p>
+<p class="p">大多数人学新东西的顺序，从一开始就反了。</p>
+<p class="p">拿一个有点过时的例子来说：学 Photoshop。</p>
+<p class="p">「常规」学法是买一套课、泡在 YouTube 上，或者在大学里花 3 个月上完一整门设计课，在自己亲手做出第一张图之前，先把软件里每个工具、每项功能统统背一遍。</p>
+<p class="p">结果真到要出图的时候，你照样两眼一抹黑。真正的学习其实从这一刻才开始：手里有了一个要落地的项目，撞上一道坎，再去搜针对性的教程怎么跨过去，或者直接问 AI 怎么做、甚至让 AI 替你做掉。</p>
+<p class="p">如果你一开始就直接动手做项目，学得会快得多。</p>
+<p class="p">学吉他也是同一个道理。</p>
+<p class="p">你可以先啃完乐理、背熟每个音符和和弦，也可以直接挑一首你想弹的歌，先弄明白第一个音怎么按，再学第二个音。等按部就班学乐理的人花了一个月刚搞懂 A 和弦是什么，你早就把它弹进歌里了。</p>
+<blockquote class="bq"><p>最好的学习方式，是先挑一件要造出来的东西，再为了把它做出来，缺什么学什么。这就是你在任何充满变数的环境里活下去的方法。</p></blockquote>
+<p class="p">在未来，你具体学了哪一项技能并不重要。真正重要的是，你能不能快速学会任何需要的技能，结合当下的技术、文化和机会，做出别人眼里有价值的东西。</p>
+<p class="p">找工作和谋生这件事，逻辑完全一样。</p>
+<p class="p">大多数人依然把顺序搞反了。你能做的最糟的选择，就是被人按固定模具训练进某个岗位，而真正握着业务方向盘的是别人。一旦对方决定转型，你的生计立刻就悬在半空。他们早晚会转，因为他们也得活下去，在生存面前，当个「好人」永远排在后面。</p>
+<p class="p">就算哪天 <a href="https://eden.so/" target="_blank" rel="noopener">Eden</a> 因为某种原因不再被市场需要，我会很难受，但我们会立刻掉头转型，而且我笃定我们能在一个月左右重新做到年入数百万美元。</p>
+<p class="p">当然，我有支撑这种底气的经验。但这种经验只能靠你自己亲手做东西、失败、掉头、再死磕攒出来，所以你最好现在就开始造点什么。最常见的推脱，是认定别人都不是从零开始、本来就有底子。</p>
+<p class="p">顺便提一句，我把自己从零做成 1,000 万美元一人公司的全部经验写进了<a href="https://eden.so/10m" target="_blank" rel="noopener">这份 PDF</a>。你可以拿去看，前提是一定要边学边动手做。</p>
+<p class="p">你在 20 多岁感到迷茫，背后有明确原因。</p>
+<p class="p">20 世纪 60 年代，心理学家詹姆斯·马西亚（James Marcia）访谈了许多大学生，聊他们的职业选择和人生信念。他发现，你最终会成为什么样的人，取决于两个维度：探索（主动尝试、质疑别人递给你的既定路线）和投入（选定方向并全力以赴）。</p>
+<figure class="fig reveal" id="fig-02"><a class="fig-frame" href="../../assets/img/2132165684608286720.jpg" aria-label="放大查看图 02"><img src="../../assets/img/2132165684608286720.jpg" alt="" width="1400" height="1400" loading="lazy" decoding="async"></a><figcaption><span class="fig-no">图 02</span><span></span></figcaption></figure>
+<p class="p">图注：马西亚身份状态模型，按「探索」与「投入」两个维度分为迷失期、早闭期、延缓期和达成期四种状态。</p>
+<p class="p">你之所以迷茫，是因为你正卡在前三个格子里。</p>
+<ul class="lst ul"><li>迷失期（Diffusion）：既没探索，也没投入。这就是「迷茫」最真实的样子。</li><li>早闭期（Foreclosure）：还没探索过，就直接投入了。你照单全收了父母、学校或公司递到你手里的路线，成了那个被按模具训练进固定岗位的人。</li><li>延缓期（Moratorium）：一直在探索，却始终不肯投入。这就是整天追问「该学什么技能」的人，一套课接着一套课、一个视频接着一个视频，困死在教程地狱（tutorial hell）里。</li><li>达成期（Achievement）：先探索，再投入。你挑定一件事，动手把它做了出来。</li></ul>
+<p class="p">亲手做一个属于自己的项目，去追逐你自己的作品，别只盯着父母或社会期待你去拿的文凭和岗位，这能让你同时完成探索和投入。你把精力押在一个具体项目上，这个项目会逼着你去试很多你平时根本想不到的事。</p>
+<p class="p">就算最后做砸了，又能怎样？不然你的时间还能拿去干嘛？</p>
+<p class="p">别再焦虑「到底学哪门神技才能保我一辈子安稳」。世界从来就没这么运转过。把注意力放回一件事上：造一个真正有价值的东西，为了把它做出来、推到别人眼前、让别人真正在意，缺什么技能就去学什么。</p>
+<p class="p">接下来的难题在于，市场认定的「有价值」一直在变。五年前能卖出高价的技能，今天 AI 可能免费就替你干完了。</p>
+<blockquote class="bq"><p>批注：放在当下的 AI 环境里，马西亚的「延缓期」特别常见：收藏夹塞满了几百条 AI 教程和工具清单，却连一个小网页、一条自动化脚本或一篇完整作品都没交付过。想跳出教程地狱，最快的办法是给自己定一个 48 小时内必须对外发出来的微小成品（哪怕是一份公开笔记、一个小工具或一条实测复盘），让真实反馈逼着你学，而不是等「学全了再开始」。</p></blockquote>
+</section>
+
+<section class="sec reveal" id="s03">
+  <div class="sec-head"><span class="sec-no">03</span><h2>二、如果不亲手做自己的事，生活默认就会滑向空虚</h2></div>
+<blockquote class="bq"><p>第一，这种体验通常发生在我们面对「有机会完成」的任务时。第二，我们必须能全神贯注于正在做的事。第三和第四，这种专注之所以可能，是因为任务有清晰的目标，并能提供即时反馈。第五，人会进入一种深沉却不费力的投入状态，把日常的烦恼与挫败暂时排除在意识之外。第六，愉悦的体验让人感到自己能掌控自己的行动。第七，对自我的过度关注消失了，但奇妙的是，心流结束之后，自我感反而变得更强。最后，时间感会发生扭曲，几个小时像几分钟一样滑过，有时几分钟又仿佛拉长成几个小时。出处：米哈里·契克森米哈赖（Mihaly Csikszentmihalyi）</p></blockquote>
+<p class="p">混乱，是人类大脑的默认出厂状态。</p>
+<p class="p">一旦手里没有具体任务，也没有值得投入的事，你的注意力就会自动滑向焦虑和内耗。</p>
+<p class="p">大脑是故意这么设计的。进化让它时刻扫描周围的潜在威胁，免得你放松太久。仔细想想，坏结果的数量远远多于好结果，所以一颗漫无目的游荡的大脑，几乎必然会撞进坏结果里。</p>
+<p class="p">想到健康时，脑子里冒出来的坏结果一大堆：心脏病、到底吃什么才不会致癌（按社交媒体现在的说法，连健康食物好像都要致癌了）、老了以后会不会行动不便。而好结果翻来覆去就四个字：身体健康。</p>
+<p class="p">做生意也一样。脑子里能脑补出无数种翻车和亏损，而真正的好结果其实很单一：赚到钱、财务稳健。</p>
+<p class="p">治这种注意力涣散与胡思乱想的解药，就是心流。</p>
+<blockquote class="bq"><p>按米哈里·契克森米哈赖的定义，心流代表大脑内部的秩序。你的注意力全部聚拢起来，想法、情绪和意图指向同一个目标。脑子里没有多余空间留给焦虑，对「自我」的斤斤计较也随之隐退。心流被公认为人类最愉悦的意识状态之一，甚至可能是最愉悦的那种。</p></blockquote>
+<p class="p">过好一生的一条清晰路径，就是拉长并增加生命里「心流」的时长与频率，压缩「无所事事」的时间。</p>
+<p class="p">正因为如此，手里有一个自己正在造的东西，是一条行得通的路。因为它要求你给自己设定目标，而不是被动等着别人派活。</p>
+<p class="p">别把「无所事事」当成休息。休息本身就是一个可以专注投入的目标，也是高强度工作的必要平衡，尤其是在当下这个把过劳当勋章的时代。真正把你拖进巨大精神内耗的，是你放弃了替自己挑选一个有利的人生方向，任由生活随波逐流。</p>
+<p class="p">那么，进入心流状态到底需要什么条件？</p>
+<figure class="fig reveal" id="fig-03"><a class="fig-frame" href="../../assets/img/2132165735963308032.jpg" aria-label="放大查看图 03"><img src="../../assets/img/2132165735963308032.jpg" alt="" width="1400" height="1400" loading="lazy" decoding="async"></a><figcaption><span class="fig-no">图 03</span><span></span></figcaption></figure>
+<p class="p">图注：米哈里心流模型，纵轴为挑战难度、横轴为技能水平，只有高技能与高挑战匹配时才会进入右上角的心流区。</p>
+<p class="p">当目标的挑战难度远高于你当前的技能水平，你就会焦虑。 这会带来失范感（anomie），也就是你根本搞不清什么值得自己花力气。</p>
+<p class="p">上面提到那些执着于「先学完再动手」的人，常年就住在这个象限里。</p>
+<p class="p">他们不知道该瞄准什么，于是眼前每个目标看起来都大得吓人，迟迟迈不出第一步。</p>
+<p class="p">当目标的挑战难度远低于你当前的技能水平，你就会无聊。 这会带来疏离感（alienation），也就是你明明知道自己想要什么，却提不起半点劲去干。</p>
+<p class="p">讨厌上班的感觉，往往就是从这里冒出来的。</p>
+<p class="p">在一份固定工作里，早晚会有那么一天，你每天重复的那一串活对你来说太简单了，再也刺激不到你的能力边界。于是你开始陷入无聊，手里没有自己设定的目标，大脑又一次滑回混乱。</p>
+<p class="p">更憋屈的是，你觉得自己动弹不得：生计全指望这份工资，你认定自己压根挤不出时间学新技能、更没精力亲手造一份属于自己的事业。</p>
+<p class="p">在契克森米哈赖的「寻呼机实验」（经验取样法，ESM）里，受试者随身带着寻呼机，一天里会在随机时刻响起。每次响起，他们就立刻记下自己正在干什么、当下心情如何。</p>
+<p class="p">结果让人意外：人们在工作时进入心流的次数，竟然比休闲时更多。休闲反而给了大脑胡思乱想、放大焦虑的空当。可即便在工作时更容易专注，他们心里依然盼着去干点别的，因为手头这份工作对他们来说毫无意义。</p>
+<blockquote class="bq"><p>其中的秘诀简单得几乎像一句废话：去造一件你觉得有意义的东西，再想办法把它变成你的全职工作，让你自己掌握要做什么、做多久、以及什么时候做。</p></blockquote>
+<p class="p">走出迷茫和无望的出路，是投身创业（做出自己的事业）。只有这条路，能让你自己掌控「技能与挑战」的匹配度，从而在某种程度上调节生命里心流和愉悦的浓度。当然，真实人生比这复杂得多，但拉远视角看，我相信底层逻辑就是如此。</p>
+<p class="p">不过，这绝不代表自己做事就不混乱，或者你每天都会爽翻天。根本不会。</p>
+<p class="p">打工和自己做事的区别在于：面对混乱时，你真的有权限动手去解决它。 这才是全部意义所在。创业本质上就是解决问题的艺术；如果你不把生活里的混乱当成一道可以拆解解决的题，那你就走偏了。</p>
+<p class="p">可问题还没解完：到底该怎么决定，自己究竟要造什么？</p>
+<blockquote class="bq"><p>批注：对国内大多数上班族来说，直接「辞职创业」风险太高，Dan 在第三部分也承认，工作本身可以当成创业的第一层（用来学手艺、攒启动资金）。更稳妥的落地方式，是先把「创业」拆成下班后的「微项目」：保留主业现金流，每晚挤出 60 分钟，用本职经验 + AI 工具做一个解决具体小痛点的副产品（比如行业模板、工具脚本、专题内容），既能拉高技能与挑战的匹配度、找回心流，又不用把生存安全感押上赌桌。</p></blockquote>
+</section>
+
+<section class="sec reveal" id="s04">
+  <div class="sec-head"><span class="sec-no">04</span><h2>三、如何想清楚这辈子该做什么（而且这种迷茫感其实永远不会彻底消失）</h2></div>
+<figure class="fig reveal" id="fig-04"><a class="fig-frame" href="../../assets/img/2132165785397473280.jpg" aria-label="放大查看图 04"><img src="../../assets/img/2132165785397473280.jpg" alt="" width="1400" height="525" loading="lazy" decoding="async"></a><figcaption><span class="fig-no">图 04</span><span></span></figcaption></figure>
+<p class="p">图注：你的人生格局，取决于你愿意主动拥抱多少不确定性。</p>
+<p class="p">我这辈子最害怕的事，就是余生一直原地踏步、毫无变化。</p>
+<p class="p">最怕到了 40 岁某天突然惊醒（只要你环顾四周就会发现，大多数人其实都在梦游，你只要比周围人稍微清醒一点就足够脱颖而出），却根本不知道这些年时间到底去了哪儿。</p>
+<p class="p">每天早上刚睁开眼，还没来得及自己思考一分钟，就先让屏幕蓝光和网上几百个陌生人的观点劈头盖脸砸进脑子里。</p>
+<p class="p">可我们每个人，都太容易掉进这个循环里了。</p>
+<p class="p">我相信，人类身上有两种底层驱动力，推着我们走向自己真正的潜能。</p>
+<p class="p">大多数人压抑了这两种驱动力，甚至压根没察觉过它们的存在。</p>
+<p class="p">而那些对潜能抱有好奇心的人，脑子里根本停不下来，甚至因此整夜睡不着觉。这也是为什么他们总在执着地四处打听「最值得学的技能到底是什么」。</p>
+<p class="p">第一种驱动力叫分化（differentiation），也就是变得独一无二。</p>
+<p class="p">第二种驱动力叫整合（integration），也就是去为比自己更大的系统贡献价值。</p>
+<figure class="fig reveal" id="fig-05"><a class="fig-frame" href="../../assets/img/2132165830465191936.jpg" aria-label="放大查看图 05"><img src="../../assets/img/2132165830465191936.jpg" alt="" width="1400" height="1400" loading="lazy" decoding="async"></a><figcaption><span class="fig-no">图 05</span><span></span></figcaption></figure>
+<p class="p">图注：按「分化（独特性）」与「整合（融入大系统）」划分的四类人生位置：旁观者、齿轮、隐士与建造者。</p>
+<p class="p">这套规律就写在生物学和自然界里。你最初只是一个单细胞，先分裂成许多一模一样的细胞，随后进一步分化出独一无二的心脏、肺部、神经、骨骼和皮肤细胞。与此同时，这些细胞又彼此整合成器官与系统，靠神经、血液和激素协同对话。</p>
+<p class="p">只有分化和整合同时发生，你才算一个真正活着的生命体；可今天太多人活得像一具行尸走肉。</p>
+<p class="p">回头再看一遍上面那张四象限图。</p>
+<ul class="lst ul"><li>旁观者（The Spectator）：两头都不沾。整天只消费内容，什么都不造。这是最糟糕的位置。</li><li>齿轮（The Cog）：只有整合，没有分化。你是某个庞大机器的一环，但随便拉个人就能把你换掉。大多数打工岗位都落在这里。</li><li>隐士（The Hermit）：只有分化，没有整合。你做出了独一无二的东西，但从来没人看得见。这就是穷困潦倒的艺术家。</li><li>建造者（The Builder）：两头都占。你造出了只有你能造出来的东西，并且把它交到了真正需要它的人手里。</li></ul>
+<p class="p">这就是为什么「我该学什么技能」是个糟糕的问题。单靠一项技能，顶多把你变成一颗更好用的齿轮，或者一个更有才华的隐士。</p>
+<p class="p">唯有「亲手建造」，能同时喂饱这两种驱动力。</p>
+<p class="p">你做的每一个创作项目（一个 YouTube 频道、一份邮件专栏、一个数字产品），都在让你更像你自己。</p>
+<p class="p">而每一个从中拿到价值的人（一位读者、一名学员、一位客户），都在把你接进一个比个人更大的系统里。</p>
+<p class="p">这也是为什么电子游戏让人如此上瘾。你能轻轻松松花掉几周、几个月甚至几年在游戏里给角色升级，因为心流所需的全部要素它都配齐了：有真实利害（你在意的结果）、有清晰目标、有即时反馈，而且挑战难度会顺着你的等级一路水涨船高。</p>
+<p class="p">所以，你的问题根本不是缺少自律或专注力，你手里有的是。真正的问题在于，你一直没把现实人生当成一场游戏，因为你一直在社会替你写好的剧本里当 NPC（非玩家角色）。</p>
+<p class="p">我就直说了吧。</p>
+<p class="p">你需要开创一门属于自己的生意。我不在乎你是不是觉得「商业」这个词俗气，或者觉得它满脑子都是推销，也不在乎你脑子里还有哪些从未审视过的偏见。</p>
+<p class="p">说句实在话，哪怕 AI 持续狂飙、把价值版图搅得天翻地覆，人类永远会有觉得有价值、愿意掏钱买单的东西。如果你经营着自己的生意，市场怎么变，你就能跟着调头适应。</p>
+<p class="p">可如果你只是在一家正在转型的公司里打工，一旦你的那套技能不再值钱，你就只能被迫再找下一份工，或者终于下定决心去造自己的事业。</p>
+<p class="p">顺便澄清一句：做自己的生意，完全不等于去建一家十亿美元的独角兽公司，差远了。</p>
+<p class="p">你的生意可以赚 1 万美元、2 万美元、六位数，或者一路做到任何你想去的高度。因为你有权自己定一个更高的目标，再去调动资源、学会抵达那里需要的技能。这就是今天这个时代最迷人的地方：单枪匹马一个人，也能走得极远。</p>
+<blockquote class="bq"><p>一门生意 = 谁认识你（内容）+ 你为他们做什么（产品）+ 他们为什么选你不选别人（品牌）。</p></blockquote>
+<ul class="lst ul"><li>谁认识你 = 内容 = 整合：把你的想法公开分享出去，是你成为更大系统一部分的方式。</li><li>他们为什么选你 = 品牌 = 分化：你的经历、你的审美、你的观点，这些是别人抄不走的部分。</li><li>你为他们做什么 = 产品 = 让你能一直把这件事当主业干下去的方式：把你最能带来改变的认知做成产品或服务。这是你拿到回报的方式，从而让你能掌控自己的生活质量。</li></ul>
+<p class="p">完全不用把这件事想得更复杂。现在已经是 2026 年，马上就是 2027 年了。</p>
+<p class="p">你很清楚自己不需要启动资金，也很清楚根本没有入行门槛。你很清楚用社交媒体吸引同频的人本身免费（只需要投入时间和自我学习的成本），制作数字产品同样零成本。当品牌的全部意义本来就是「做出差异化」时，你实在找不出任何站得住脚的理由去抱怨「市场饱和了」或「做同类的人太多了」。</p>
+<p class="p">学者詹姆斯·卡斯（James Carse）写过两种截然不同的游戏。</p>
+<p class="p">有限游戏，玩的是为了分出胜负；无限游戏，玩的是为了让游戏一直玩下去。</p>
+<p class="p">一份固定工作，是一场有限游戏。里面有待拿的头衔、待赢的加薪，还有一个攥在别人手里的结束日期。</p>
+<p class="p">创业，则是能把工作装进去的更大一层游戏。你可以先找一份工作去学一门手艺、给第一个项目攒启动资金，或者结识对的人。</p>
+<p class="p">真正出问题的时候，是你把这份工作当成了整场游戏的全部。</p>
+<p class="p">现在，请你拿出一本笔记本，定一个 30 分钟的倒计时。</p>
+<p class="p">做到这里时，你的大脑一定会跟你对着干，它会不停劝你「你现在知道得还不够多」。那是「延缓期」在替你找借口。别听它的，照样往下写。</p>
+<p class="p">第一部分：他们为什么选你（品牌）</p>
+<ul class="lst ul"><li>有什么事，就算没人给你一分钱，你也已经着迷了好几年？</li><li>你替自己解决过什么麻烦，而身边很多人至今还在为它头疼？</li><li>两年前的你是什么状态，那时的你最需要什么帮助？</li></ul>
+<p class="p">第二部分：谁会认识你（内容）</p>
+<ul class="lst ul"><li>在同一条路上，谁正走在你身后两三步的位置？</li><li>这些人平时上网都泡在哪些地方？</li><li>一年后，你最希望他们怎么评价你？</li></ul>
+<p class="p">第三部分：你能为他们做什么（产品）</p>
+<ul class="lst ul"><li>你现在能做出来的、能帮他们往前迈一步的最小成品是什么？（一篇帖子、一份指南、一套模板、一个小工具都可以）</li><li>为了把它做出来，你当下必须补学什么？</li><li>加上什么挑战，才会让这件事难到足以让你一直保持兴趣？</li></ul>
+<p class="p">我之前在另一封信里放出过<a href="https://app.eden.so/w/dan-s-workspace/notes/bd8c9594-8ce6-4ae5-95a3-86fed3da148b?via=eden-f136db14df6d" target="_blank" rel="noopener">这份提示词</a>，大家反馈极好。它能帮你画出一份完整的个人品牌与内容地图，指明怎么做出差异化，甚至能帮你写出第一批帖子（水准超过市面上大多数创作者）。另外我还有<a href="https://eden.so/10m" target="_blank" rel="noopener">那份 PDF</a>，把我的全部商业策略都整理在了里面。</p>
+<p class="p">把这三组问题写完，你手里至少能冒出一个起步方向。</p>
+<p class="p">如果还是拿不定主意，就强迫自己把每一部分的第一个答案圈出来。好了，这就是你生意的起点：拿出你着迷的事，在社交媒体上发内容教给身后几步的人，再把核心方法做成一份指南、模板或工具，让有需要的人付费带走。</p>
+<p class="p">顺着这条路往前走，你会自然学会一大把未来照样吃香的硬技能：抓住注意力、市场营销、销售、品牌塑造，这些都不会轻易被淘汰。</p>
+<p class="p">记住，一路上你肯定会反复怀疑：我选的到底对不对？会不会做砸？</p>
+<p class="p">这太正常了，但人生本来就不是靠一次猜对运转的。</p>
+<p class="p">因为「对的那件事」从来不是选出来的，而是靠一次次选错、试错、排错，直到某天撞上那件让你欲罢不能、怎么都放不下的事，才自己浮现出来的。一份固定工作给不了你这种试错空间。只有亲手造完一个东西，接着造下一个、再下一个，才行。</p>
+<p class="p">这就是无限游戏。</p>
+<p class="p">欢迎来到未知之境。那是人生最有意义的地方。</p>
+<ul class="lst ul"><li>Dan</li></ul>
+<p class="p">（原作者附言：Dan Koe 与 Paul Musso 的个人品牌工作坊将在原文发布 2 天后开讲，感兴趣可<a href="https://eden.so/workshop" target="_blank" rel="noopener">点这里报名</a>。）</p>
+<blockquote class="bq"><p>批注：回答第二部分「这些人平时泡在哪」时，中文读者可以直接按内容形态对号入座：偏实操模板、效率清单和视觉对比的优先发小红书；偏深度拆解、长文体系和私域沉淀的走公众号或 X Articles；偏独立开发、AI 工具和同行交流的优先看 X 中文区和即刻；偏演示教程的走 B 站。前期只选 1 个主阵地发够 10 条，比同时开 5 个号更容易拿到真实反馈。</p></blockquote>
+</section>
+
+<section class="sec reveal" id="s05">
+  <div class="sec-head"><span class="sec-no">05</span><h2>照着做：今晚 30 分钟跑完定位练习（附 AI 拆解提示词）</h2></div>
+<p class="p">如果你对着空白笔记本容易卡壳，今晚直接定 30 分钟闹钟，把下面这段提示词复制给 Claude / ChatGPT / DeepSeek，让 AI 一问一答带你把 Dan Koe 的 9 个问题落成 1 个本周就能发出来的最小项目：</p>
+<blockquote class="bq"><p>[text]<br>请扮演一位克制、务实的个人项目定位教练，参考 Dan Koe 的「品牌（分化）+ 内容（整合）+ 产品」框架，全程用中文带我在 30 分钟内完成 9 个问题并锁定 1 个本周能交付的最小成品。<br><br>规则：<br>1. 全程使用中文交流，每次只问 1 个问题，等我回答后再追问下一题；如果我的回答太泛（如「想搞钱」「想做 AI」），请追问 1 句具体例子，帮我压实。<br>2. 9 题顺序如下：<br>   [品牌] ① 没人付钱你也着迷多年的事 ② 你自己解决过、别人还在卡壳的痛点 ③ 2 年前的你最需要什么<br>   [内容] ④ 谁正走在你身后两三步 ⑤ 他们常逛哪个中文平台/社区 ⑥ 一年后希望他们怎么评价你<br>   [产品] ⑦ 帮他们往前迈一步的最小成品（1 篇指南 / 1 份模板 / 1 个小工具） ⑧ 为做它当下要补学的 1 个技能 ⑨ 怎么加一点难度让自己不无聊<br>3. 9 题答完后，请输出：<br>   - 1 句话定位（我帮谁，解决什么具体问题）<br>   - 3 个本周可以直接发的内容选题<br>   - 1 个 48 小时内能交付的最小成品规格（不要建议复杂系统或长课程）</p></blockquote>
+<blockquote class="bq"><p>原作者：Dan Koe（@thedankoe，一人公司创业者、作家，Eden）<br>原文链接：<a href="https://x.com/thedankoe/status/2132159151375876178" target="_blank" rel="noopener">https://x.com/thedankoe/status/2132159151375876178</a></p></blockquote>
+</section>
+
+      <div class="sig">
+        <div>
+          <div class="sig-name">Dan Koe</div>
+          <div class="sig-role">一人公司创业者 · 作家</div>
+        </div>
+        <div class="sig-note">原文：I’m 30. If you feel lost in your 20s, read this<br>中文编译：@ecmoment · 仅供学习交流</div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand-col">
+        <p class="foot-brand"><span class="fb-badge">X</span>长读 · X LONGREADS</p>
+        <p class="foot-desc">收录 X 上值得精读的长文。把 X 上质量过硬的长文与长帖搬下来，补上中文翻译、原始图表与结构化目录，做成可读、可检索、可收藏的静态长读页。每篇保留原文出处、作者与译者署名。</p>
+      </div>
+      <div class="foot-col">
+        <h4>收录目录</h4>
+        <a href="../../">全部长读 · 收录目录</a><a href="../../articles/2026-x-best-reads/">2026 最后几天：不看完这 10+ 篇 X 爆文，2027 大概率只是复制粘贴</a><a href="../../articles/grow-on-x-from-zero/">在没人认识你的时候，如何在 X 上成长</a><a href="../../articles/escape-the-rat-race/">如何逃离老鼠赛跑：90 天破除收入天花板的完整地图</a><a href="../../articles/ai-10x-2027/">2027 年，AI 的 10 倍加速</a><a href="../../articles/think-like-top-1-investors/">15 分钟吃透 10 年：顶层 1% 投资者的底层思维</a><a href="../../articles/neuroplasticity/">大脑说明书：每天的重复，正在悄悄决定你会成为谁</a><a href="../../articles/lost-in-20s/" aria-current="page">我 30 岁了：如果 20 多岁感到迷茫，请读这篇</a><a href="../../articles/game-of-money/">你这辈子，只需要富一次</a><a href="../../articles/learn-anything-fast/">快到别人以为开了挂的万能学习法</a><a href="../../articles/fix-life-in-1-day/">如何用 1 天时间，彻底重启你的人生</a><a href="../../articles/deep-work-morning-hour/">彻底改变我人生的深度工作法：每天清晨 1 小时</a><a href="../../articles/copy-to-make-money/">我赚钱一直靠抄。谁不抄谁啥比</a><a href="../../articles/something-big-is-happening/">大事正在发生</a>
+      </div>
+      <div class="foot-col">
+        <h4>版权与说明</h4>
+        <span>原文版权归原作者所有</span>
+        <span>中文翻译版权归译者所有</span>
+        <span>全文仅供学习交流，非商业用途</span>
+        <span>如原作者或译者要求，即行下架</span>
+        <a href="https://github.com/yun-ai-base/x-longreads" target="_blank" rel="noopener">项目仓库 GitHub ↗</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>仅供学习交流 · 版权归原作者所有</span>
+      <span>静态页面 · GitHub Pages</span>
+    </div>
+  </div>
+  <div class="foot-mark" aria-hidden="true">X</div>
+</footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="文章目录">
+    <div class="drawer-top">
+      <span>Contents · 目录</span>
+      <button class="icon-btn" type="button" data-close aria-label="关闭目录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="toc-list">
+          <a href="#brief" data-target="brief"><span class="n">✦</span><span>编者速览</span></a>
+          <a href="#intro" data-target="intro"><span class="n">00</span><span>引言</span></a>
+          <a href="#s01" data-target="s01"><span class="n">01</span><span>全篇导航</span></a>
+          <a href="#s02" data-target="s02"><span class="n">02</span><span>一、感到迷茫时，先动手做一个东西（哪怕它算不上你的「热爱」）</span></a>
+          <a href="#s03" data-target="s03"><span class="n">03</span><span>二、如果不亲手做自己的事，生活默认就会滑向空虚</span></a>
+          <a href="#s04" data-target="s04"><span class="n">04</span><span>三、如何想清楚这辈子该做什么（而且这种迷茫感其实永远不会彻底消失）</span></a>
+          <a href="#s05" data-target="s05"><span class="n">05</span><span>照着做：今晚 30 分钟跑完定位练习（附 AI 拆解提示词）</span></a>
+    </nav>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lb-close" type="button" id="lbClose" aria-label="关闭预览">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img id="lbImg" alt="">
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

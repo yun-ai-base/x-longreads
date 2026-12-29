@@ -27,6 +27,14 @@ def esc(s):
 def esc_attr(s):
     return html.escape(str(s), quote=True)
 
+_SEC_NUM = re.compile(r'^\s*(?:\d{1,2}\s*[|｜丨]\s*|\d{1,2}\s*[.、．]\s*|\d{2}\s+)')
+
+def clean_sec_title(t):
+    """剥掉标题自带的前导编号（模板会统一补 01/02…），避免「01 01｜…」重复"""
+    t = (t or '').strip()
+    s = _SEC_NUM.sub('', t, count=1).strip()
+    return s or t
+
 def load_site():
     return json.load(open(os.path.join(CONTENT, 'site.json'), encoding='utf-8'))
 
@@ -48,8 +56,14 @@ def plain(b):
 def runs_html(runs):
     out = []
     for r in runs:
-        t = esc(r['t'])
-        out.append('<strong>%s</strong>' % t if r.get('b') else t)
+        t = esc(r['t']).replace('\n', '<br>')
+        if '**' in t:  # 原文残留的 Markdown 粗体标记
+            t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+        if r.get('l'):
+            t = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc_attr(r['l']), t)
+        if r.get('b'):
+            t = '<strong>%s</strong>' % t
+        out.append(t)
     return ''.join(out)
 
 def article_metrics(a):
@@ -81,12 +95,20 @@ def render_blocks(blocks, prefix, fig_counter, is_intro=False):
         if t == 'p':
             txt = plain(b)
             cls = 'p'
-            if len(txt) <= 14:
+            if b.get('kicker'):
                 cls += ' kicker'
-            if is_intro and not lead_done and 'kicker' not in cls:
+            if is_intro and not lead_done and 'kicker' not in cls and len(txt) > 18:
                 cls += ' lead'
                 lead_done = True
             out.append('<p class="%s">%s</p>' % (cls, runs_html(b['runs'])))
+        elif t == 'h3':
+            out.append('<h3 class="subsec">%s</h3>' % esc(b['text']))
+        elif t == 'quote':
+            cite = b.get('cite')
+            cite_html = '<footer>%s</footer>' % esc(cite) if cite else ''
+            out.append('<blockquote class="bq"><p>%s</p>%s</blockquote>' % (runs_html(b['runs']), cite_html))
+        elif t == 'tweet':
+            out.append('<p class="tref"><a href="%s" target="_blank" rel="noopener">查看这条帖子 ↗</a></p>' % esc_attr(b['url']))
         elif t in ('ul', 'ol'):
             tag = 'ul' if t == 'ul' else 'ol'
             lis = ''.join('<li>%s</li>' % runs_html(r) for r in b['items'])
@@ -185,16 +207,19 @@ def render_article(site, a, articles):
     home_href = '../../'
     m = article_metrics(a)
     title = a['title']
-    author = a.get('author', {})
-    translator = a.get('translator', {})
-    source = a.get('source', {})
+    author = a.get('author') or {}
+    translator = a.get('translator') or {}
+    source = a.get('source') or {}
 
     # --- byline
     byline = [
         '<li><span class="k">作者</span>%s</li>' % (
             '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc_attr(author['url']), esc(author['name'])) if author.get('url') else esc(author.get('name', ''))),
-        '<li><span class="k">译者</span>%s</li>' % (
-            '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc_attr(translator['url']), esc(translator['name'])) if translator.get('url') else esc(translator.get('name', ''))),
+    ]
+    if translator.get('name'):
+        byline.append('<li><span class="k">译者</span>%s</li>' % (
+            '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc_attr(translator['url']), esc(translator['name'])) if translator.get('url') else esc(translator.get('name', ''))))
+    byline += [
         '<li><span class="k">出处</span><span>%s</span></li>' % esc(source.get('text', '')),
         '<li class="opt"><span class="k">整理</span><span>可视化长读</span></li>',
     ]
@@ -247,7 +272,7 @@ def render_article(site, a, articles):
     toc_items = ['<a href="#brief" data-target="brief"><span class="n">✦</span><span>编者速览</span></a>',
                  '<a href="#intro" data-target="intro"><span class="n">00</span><span>引言</span></a>']
     for i, s in enumerate(a.get('sections', []), 1):
-        toc_items.append('<a href="#s%02d" data-target="s%02d"><span class="n">%02d</span><span>%s</span></a>' % (i, i, i, esc(s['title'])))
+        toc_items.append('<a href="#s%02d" data-target="s%02d"><span class="n">%02d</span><span>%s</span></a>' % (i, i, i, esc(clean_sec_title(s['title']))))
     toc_html = '\n          '.join(toc_items)
 
     # --- source card
@@ -267,7 +292,7 @@ def render_article(site, a, articles):
     for i, s in enumerate(a.get('sections', []), 1):
         sec_html.append(
             '<section class="sec reveal" id="s%02d">\n  <div class="sec-head"><span class="sec-no">%02d</span><h2>%s</h2></div>\n%s\n</section>'
-            % (i, i, esc(s['title']), render_blocks(s['blocks'], prefix, fig_counter)))
+            % (i, i, esc(clean_sec_title(s['title'])), render_blocks(s['blocks'], prefix, fig_counter)))
     sec_html = '\n\n'.join(sec_html)
 
     sig = a.get('signature', {})
@@ -288,6 +313,21 @@ def render_article(site, a, articles):
     cover_alt = a.get('cover_alt', title)
     cw, ch = (a.get('cover_size') or [1600, 800])[:2]
     src_date = date_dot(source.get('date'))
+    post_url = source.get('translated_post') or source.get('original_post') or '#'
+    if a.get('title_year'):
+        h1_html = ('<h1><span class="h1-year"><i>%s</i><span class="yr-cn">年，</span></span>'
+                   '<span class="h1-main">%s</span></h1>') % (esc(a.get('title_year', '')), esc(a.get('title_rest', title)))
+    else:
+        h1_html = '<h1 class="h1-plain"><span class="h1-main">%s</span></h1>' % esc(title)
+    hero_en = ('<p class="hero-en">%s</p>' % esc(a['title_en'])) if a.get('title_en') else ''
+    if translator.get('name'):
+        meta_author = '%s（原著）· %s（中译）' % (author.get('name', ''), translator.get('name', ''))
+        disclaimer_full = ('%s　原文版权归原作者 %s 所有，中文翻译由 %s 完成；本页为静态阅读整理，无任何商业用途。'
+                           % (disclaimer, author.get('name', ''), translator.get('name', '')))
+    else:
+        meta_author = author.get('name', '')
+        disclaimer_full = ('%s　版权归原作者 %s 所有；本页为静态阅读整理，无任何商业用途。'
+                           % (disclaimer, author.get('name', '')))
 
     html_doc = f'''<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
@@ -296,7 +336,7 @@ def render_article(site, a, articles):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title_tag)}</title>
 <meta name="description" content="{esc_attr(desc)}">
-<meta name="author" content="{esc_attr(author.get('name', ''))}（原著）· {esc_attr(translator.get('name', ''))}（中译）">
+<meta name="author" content="{esc_attr(meta_author)}">
 <meta name="theme-color" content="#f2e9d8">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{esc_attr(title)}">
@@ -320,8 +360,8 @@ def render_article(site, a, articles):
       <div class="hero-copy">
         <a class="back-link" href="{home_href}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>收录目录</a>
         <p class="eyebrow">{esc(a.get('eyebrow', 'X Long Read · 中文翻译版'))}</p>
-        <h1><span class="h1-year"><i>{esc(a.get('title_year', ''))}</i><span class="yr-cn">年，</span></span><span class="h1-main">{esc(a.get('title_rest', title))}</span></h1>
-        <p class="hero-en">{esc(a.get('title_en', ''))}</p>
+        {h1_html}
+        {hero_en}
         <ul class="byline">
           {byline_html}
         </ul>
@@ -329,7 +369,7 @@ def render_article(site, a, articles):
           <a class="btn btn-primary" href="#intro">开始阅读
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="{esc_attr(source.get('translated_post', '#'))}" target="_blank" rel="noopener">查看原帖
+          <a class="btn btn-ghost" href="{esc_attr(post_url)}" target="_blank" rel="noopener">查看原帖
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
           </a>
         </div>
@@ -361,7 +401,7 @@ def render_article(site, a, articles):
         <div class="src-grid">
           {src_html}
         </div>
-        <p class="disclaimer">{disclaimer}　原文版权归原作者 {esc(author.get('name', ''))} 所有，中文翻译由 {esc(translator.get('name', ''))} 完成；本页为静态阅读整理，无任何商业用途。</p>
+        <p class="disclaimer">{disclaimer_full}</p>
       </div>
 
       <div id="intro">
@@ -397,7 +437,7 @@ def render_article(site, a, articles):
   <button class="lb-close" type="button" id="lbClose" aria-label="关闭预览">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
-  <img id="lbImg" src="" alt="">
+  <img id="lbImg" alt="">
   <p class="lb-cap" id="lbCap"></p>
 </div>
 
@@ -424,7 +464,7 @@ def render_home(site, articles, metrics):
 
     def q_attr(a):
         s = ' '.join([a['title'], a.get('title_en', ''), a.get('summary', ''),
-                      a.get('author', {}).get('name', ''), a.get('translator', {}).get('name', ''),
+                      (a.get('author') or {}).get('name', ''), (a.get('translator') or {}).get('name', ''),
                       ' '.join(a.get('tags', []))])
         return esc_attr(s)
 
@@ -432,17 +472,26 @@ def render_home(site, articles, metrics):
         return esc_attr('|'.join(a.get('tags', [])))
 
     def meta_html(a):
-        return ('<ul class="cat-meta">'
-                '<li><span class="k">作者</span>%s</li>'
-                '<li><span class="k">译者</span>%s</li>'
-                '<li><span class="k">原文</span>%s</li>'
-                '<li><span class="k">收录</span>%s</li>'
-                '</ul>' % (esc(a.get('author', {}).get('name', '')), esc(a.get('translator', {}).get('name', '')),
-                           date_dot(a.get('source', {}).get('date')), date_dot(a.get('collected'))))
+        tr = (a.get('translator') or {}).get('name')
+        rows = ['<li><span class="k">作者</span>%s</li>' % esc((a.get('author') or {}).get('name', ''))]
+        if tr:
+            rows.append('<li><span class="k">译者</span>%s</li>' % esc(tr))
+        rows.append('<li><span class="k">原文</span>%s</li>' % date_dot(a.get('source', {}).get('date')))
+        rows.append('<li><span class="k">收录</span>%s</li>' % date_dot(a.get('collected')))
+        return '<ul class="cat-meta">%s</ul>' % ''.join(rows)
+
+    def en_html(a):
+        return ('<p class="cat-en">%s</p>' % esc(a['title_en'])) if a.get('title_en') else ''
 
     def stats_line(a):
         m = metrics[a['slug']]
-        return '%d 节 · %d 图 · 约 %d 分钟' % (m['sections'], m['figures'], a.get('read_minutes', 10))
+        seg = []
+        if m['sections']:
+            seg.append('%d 节' % m['sections'])
+        if m['figures']:
+            seg.append('%d 图' % m['figures'])
+        seg.append('约 %d 分钟' % a.get('read_minutes', 10))
+        return ' · '.join(seg)
 
     feature_html = ''
     grid_html = ''
@@ -457,7 +506,7 @@ def render_home(site, articles, metrics):
       <div class="cat-feature-body">
         {tags_html(f)}
         <h3><a href="articles/{f['slug']}/">{esc(f['title'])}</a></h3>
-        <p class="cat-en">{esc(f.get('title_en', ''))}</p>
+        {en_html(f)}
         <p class="cat-summary">{esc(f.get('summary', ''))}</p>
         {meta_html(f)}
         <div class="cat-foot">
@@ -478,7 +527,7 @@ def render_home(site, articles, metrics):
         <div class="cat-card-body">
           {tags_html(a)}
           <h3>{esc(a['title'])}</h3>
-          <p class="cat-en">{esc(a.get('title_en', ''))}</p>
+          {en_html(a)}
           <p class="cat-summary">{esc(a.get('summary', ''))}</p>
           <div class="cat-foot">
             <span class="cat-stats">{stats_line(a)}</span>
@@ -599,9 +648,20 @@ def write_sitemap(articles):
     open(os.path.join(BASE, 'sitemap.xml'), 'w', encoding='utf-8').write(xml)
 
 def write_readme(site, articles, metrics):
-    rows = '\n'.join('- [%s](articles/%s/) — %s · %s · %d 节 / %d 图 / %s 字' % (
-        a['title'], a['slug'], a.get('author', {}).get('name', ''), a.get('translator', {}).get('name', ''),
-        metrics[a['slug']]['sections'], metrics[a['slug']]['figures'], fmt_num(metrics[a['slug']]['chars'])) for a in articles)
+    rows = []
+    for a in articles:
+        m = metrics[a['slug']]
+        by = (a.get('author') or {}).get('name', '')
+        tr = (a.get('translator') or {}).get('name', '')
+        who = by + (' · ' + tr if tr else '')
+        seg = []
+        if m['sections']:
+            seg.append('%d 节' % m['sections'])
+        if m['figures']:
+            seg.append('%d 图' % m['figures'])
+        seg.append('%s 字' % fmt_num(m['chars']))
+        rows.append('- [%s](articles/%s/) — %s · %s' % (a['title'], a['slug'], who, ' / '.join(seg)))
+    rows = '\n'.join(rows)
     readme = f'''# {site['name']} · {site.get('name_en', '')}
 
 > {site.get('tagline', '')}
@@ -629,7 +689,7 @@ build_site.py                   生成器
 
 ## 新增一篇收录
 
-1. 在 `content/articles/` 新建 `<slug>.json`，字段可参照 `content/articles/ai-10x-2027.json`（`title / title_en / author / translator / source / tags / summary / cover / hero_stats / brief / source_rows / intro / sections / signature`）。
+1. 在 `content/articles/` 新建 `<slug>.json`，字段可参照 `content/articles/2026-x-best-reads.json`（`title / title_en / author / translator / source / tags / summary / cover / hero_stats / brief / source_rows / intro / sections / signature`）——`title_en`、`translator`、`sections`、`signature` 可为空。
 2. 图片放到 `assets/img/`，正文图片 block 写 `{{"type": "img", "mediaId": "...", "caption": "..."}}`，生成器会引用 `assets/img/<mediaId>.jpg`。
 3. 在仓库根目录执行：
 
@@ -637,7 +697,7 @@ build_site.py                   生成器
 python build_site.py
 ```
 
-生成器会重建 `index.html`、全部 `articles/<slug>/index.html` 与 `sitemap.xml`。首页按原文日期倒序排列，最新一篇作为头条卡片，其后的进入两列卡片；收录满 2 篇后自动出现标签筛选与关键词搜索。
+生成器会重建 `index.html`、全部 `articles/<slug>/index.html` 与 `sitemap.xml`。首页按原文日期倒序排列，最新一篇作为头条卡片，其后的进入两列卡片，并提供标签筛选与关键词搜索。
 
 ## 版权说明
 

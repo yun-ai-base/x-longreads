@@ -313,6 +313,24 @@ figcaption{display:flex;gap:12px;margin-top:13px;padding-left:14px;border-left:2
 html.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 html.js .reveal.in{opacity:1;transform:none}
 
+
+/* generic article title (no year lead) */
+.hero h1.h1-plain{font-size:clamp(30px,3.55vw,50px);line-height:1.24;letter-spacing:.02em}
+.hero h1.h1-plain .h1-main{display:inline;white-space:normal}
+/* h3 subsection inside a section */
+.subsec{font-family:var(--f-serif);font-size:19.5px;line-height:1.55;font-weight:700;color:var(--ink);letter-spacing:.015em;margin:36px 0 14px}
+/* blockquote */
+.bq{margin:30px 0;padding:20px 26px 18px;background:var(--bg);border-left:3px solid var(--accent);border-radius:0 6px 6px 0}
+.bq p{font-family:var(--f-serif);font-size:17px;line-height:1.92;color:var(--ink);margin:0;text-align:left;letter-spacing:.02em}
+.bq footer{margin-top:10px;font-size:12.5px;color:var(--muted);letter-spacing:.05em}
+/* inline links in body and lists */
+.p a,.lst a,.bq p a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent-line);transition:color .2s,border-color .2s}
+.p a:hover,.lst a:hover,.bq p a:hover{color:var(--accent);border-color:var(--accent)}
+/* tweet reference pill */
+.tref{margin:0 0 22px}
+.tref a{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;color:var(--accent);text-decoration:none;border:1px solid var(--accent-line);background:var(--accent-soft);padding:6px 12px;border-radius:999px;transition:background .2s,color .2s,border-color .2s}
+.tref a:hover{background:var(--accent);color:#fff8ec;border-color:var(--accent)}
+
 /* responsive */
 @media (max-width:1080px){
   .toc-btn{display:inline-flex}
@@ -355,6 +373,10 @@ html.js .reveal.in{opacity:1;transform:none}
   .search-box input{width:100%}
   .hero{padding-top:68px}
   .hero h1{font-size:clamp(32px,9.3vw,46px)}
+  .hero h1.h1-plain{font-size:clamp(25px,7.2vw,34px);line-height:1.3}
+  .subsec{font-size:18px;margin:28px 0 12px}
+  .bq{padding:16px 18px 14px;margin:24px 0}
+  .bq p{font-size:16px}
   .hero-en{font-size:17px;margin-top:14px}
   .byline{margin-top:22px;gap:8px 14px;font-size:13px}
   .byline li.opt{display:none}
